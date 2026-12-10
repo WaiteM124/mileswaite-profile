@@ -57,7 +57,7 @@ Acceptance: on the homepage those two anchors scroll to `#work` and `#contact`. 
 
 ### R7. Compact hero copy
 
-Visible without excessive scrolling on a typical laptop: name Miles Waite, title Distinguished Frontier Engineer, the introduction below, and “View selected work”.
+Visible without excessive scrolling on a typical laptop: name Miles Waite, title AI Engineer & Systems Architect, the introduction below, and “View selected work”.
 
 Introduction:
 

@@ -40,7 +40,7 @@ export interface ProfileContent {
 
 export const profile: ProfileContent = {
   name: 'Miles Waite',
-  role: 'Distinguished Frontier Engineer',
+  role: 'AI Engineer & Systems Architect',
   introduction:
     'Building governed, evaluation-driven AI systems that reason over live enterprise data and take real actions under auditable human control.',
   engineeringHeading: 'Engineering context',
