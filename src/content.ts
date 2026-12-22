@@ -9,6 +9,7 @@ export interface WorkItem {
   summary: string;
   context?: string;
   link?: WorkLink;
+  links?: WorkLink[];
 }
 
 export interface ContactLink {
@@ -40,7 +41,7 @@ export interface ProfileContent {
 
 export const profile: ProfileContent = {
   name: 'Miles Waite',
-  role: 'AI Engineer & Systems Architect',
+  role: 'Principal AI Engineer & Systems Architect',
   introduction:
     'Building governed, evaluation-driven AI systems that reason over live enterprise data and take real actions under auditable human control.',
   engineeringHeading: 'Engineering context',
@@ -93,6 +94,23 @@ export const profile: ProfileContent = {
         label: 'Reference implementation',
         href: 'https://github.com/WaiteM124/miles-rag',
       },
+    },
+    {
+      title: 'Document Classification & Routing Pipeline',
+      summary:
+        'The pipeline classifies documents and routes each item for handling. Production runs on AWS with encrypted S3 intake, SQS queueing, and ECS workers. Native text is extracted directly; only scanned documents are sent to Amazon Textract OCR. Low-confidence or high-risk documents are routed to human review, and verified labels are fed back for evaluation and retraining. An idempotent REST API integrates with a downstream case system. Tracing and evaluations in Langfuse are PII-redacted. A public companion demo and repository replicate the production approach and results.',
+      context:
+        'Evaluation context: On a locked holdout set the pipeline achieved 0.946 macro F1 across 12 document categories. Calibrated confidence and per-class thresholds cut calibration error (ECE) from 0.79 to 0.09. 51% of documents were auto-routed at 100% accuracy on the locked holdout set.',
+      links: [
+        {
+          label: 'Live demo',
+          href: 'https://doc-classification-poc.vercel.app',
+        },
+        {
+          label: 'Repository',
+          href: 'https://github.com/WaiteM124/doc-classification-poc',
+        },
+      ],
     },
   ],
   writingsHeading: 'Writings',

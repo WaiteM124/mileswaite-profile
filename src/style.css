@@ -309,6 +309,10 @@ h3 {
   color: var(--accent);
 }
 
+.work-item .link + .link {
+  margin-left: 1rem;
+}
+
 html[data-header-ink='red'] .site-header a.link,
 html[data-header-ink='red'] .theme-toggle {
   text-decoration-color: #c41212 !important;

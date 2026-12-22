@@ -110,7 +110,8 @@ function renderWork(item: WorkItem): HTMLElement {
   children.push(element('h3', undefined, [], item.title));
   children.push(element('p', 'summary', [], item.summary));
   if (item.context) children.push(element('p', 'context', [], item.context));
-  if (item.link) children.push(textLink(item.link.href, item.link.label));
+  const links = item.links ?? (item.link ? [item.link] : []);
+  for (const link of links) children.push(textLink(link.href, link.label));
   return element('article', 'work-item', children);
 }
 
