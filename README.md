@@ -51,7 +51,7 @@ Header Work and Contact on the homepage scroll to `#work` and `#contact`. On the
 
 A 3px line on the left edge fills as the page scrolls. It is hidden below 768px. In the light theme it runs from black to red, and in the dark theme from white to green. Reduced motion leaves only the faint track.
 
-The other three projects link to the WaiteM124 repositories in `src/content.ts`. Each of those entries is an explanation followed by an evaluation or architecture context. The header contact GitHub link is the separate profile at `https://github.com/Milesy1`.
+The other selected-work projects link to the WaiteM124 repositories in `src/content.ts`. Each of those entries is an explanation followed by an evaluation or architecture context. Document Classification & Routing Pipeline also links to its public live demo. The header contact GitHub link is the separate profile at `https://github.com/Milesy1`.
 
 The visible address is `waite.miles@proton.me`. It is set in `src/content.ts` and repeated in the `noscript` block in `index.html`.
 
