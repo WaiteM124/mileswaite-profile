@@ -74,6 +74,23 @@ export const profile: ProfileContent = {
       },
     },
     {
+      title: 'Domain-Specific AP Fine-Tuning & CPU ONNX Serving',
+      summary:
+        'Fine-tuned a 33M-parameter open embedding model (BAAI/bge-small-en-v1.5) with hard-negative contrastive learning on Checkbook L.A. AP invoice lines in roughly 4 minutes (£0 in training compute — training compute only, excluding engineering time, infrastructure, and operations). Exported to ONNX (2.09e-7 max absolute difference versus PyTorch) for in-process CPU serving at 3.86 ms single-item latency (2.1× faster than PyTorch), replacing hosted embedding calls while preserving the governed decision engine and tamper-evident audit trail. Registered in Model Lab (lab.3441fcbf219a27bd) and verified with a stored live retrieval evaluation visible in Grafana telemetry. First stage of a four-model AP fine-tuning stack: ONNX embedder, ONNX cross-encoder reranker, QLoRA 7B AP coder, and re-trained LightGBM scorers.',
+      context:
+        'Evaluation context: Evaluated on the Checkbook L.A. Jan–Feb 2026 development split (4,449 invoice lines; sealed post-June holdout untouched). Hard-negative fine-tuning lifted kNN weighted Top-1 retrieval from 80.85% to 83.01% (+2.16 pp), Recall@10 to 95.71%, and MRR@10 to 0.8750. Stored live Model Lab retrieval evaluation (9a616f0ad5add9b6bec90833dfcf5b74) passed with zero measured drift (max PSI 0.0).',
+      links: [
+        {
+          label: 'Evaluation report',
+          href: 'https://evals.mileswaite.net/projects/ap-gl-embedding-finetuning/',
+        },
+        {
+          label: 'LinkedIn article',
+          href: 'https://www.linkedin.com/pulse/fine-tuning-gl-embedding-model-0-training-compute-serving-waite-xr2le/',
+        },
+      ],
+    },
+    {
       title: 'Governed ERP Automation',
       summary:
         'The platform lets employees query and operate a live ERP through natural-language Slack conversations. It supports AP/AR workflows including invoices, receipts, payments, journals, and credit notes. It can also chain multiple tool calls to investigate questions such as why invoices remain outstanding or calculate a customer’s net financial position.',
