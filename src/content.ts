@@ -120,6 +120,17 @@ export const profile: ProfileContent = {
       },
     },
     {
+      title: 'Azure AI Search Hybrid RAG Adapter',
+      summary:
+        'Cloud-agnostic Python and Terraform hybrid RAG retrieval adapter that lets Qdrant-backed RAG pipelines switch onto Microsoft Azure AI Search through configuration (`RAG_VECTOR_BACKEND=qdrant|azure_ai_search`) without rewriting chunking, embeddings, prompt logic, or evaluation gates. Azure retrieval combines BM25 lexical search with HNSW vector search, with an optional semantic ranker. Both backends implement a shared typed `RetrievalBackend` protocol: `AzureAISearchAdapter` and a parity `QdrantAdapter`.',
+      context:
+        'Architecture context: Tenant isolation fails closed. `tenant_id` must match an allowlist, and OData filters quote and escape values rather than interpolating raw input. Remote endpoints must use HTTPS. Production authentication prefers Managed Identity (`DefaultAzureCredential`); API keys are a local and development fallback. Each query emits a tamper-evident SHA-256 hash, latency, hit count, and backend name. The opt-in Terraform module in `infra/terraform/modules/ai_search/` defaults to UK South Free F0 at £0/month; Basic is about £56.21/month at UK South list prices. A deterministic offline evaluation gate reports Recall@5, MRR@10, and measured latency, and fails if Recall@5 or MRR@10 regress against a committed baseline. ADR-0001 records the decision. Repository CI covers `lint-and-test`, `eval-gate`, Terraform `fmt-validate`, `pip-audit`, and CodeQL.',
+      link: {
+        label: 'Repository',
+        href: 'https://github.com/WaiteM124/azure-ai-search-rag-adapter',
+      },
+    },
+    {
       title: 'Document Classification & Routing Pipeline',
       summary:
         'The pipeline classifies documents and routes each item for handling. Production runs on AWS with encrypted S3 intake, SQS queueing, and ECS workers. Native text is extracted directly; only scanned documents are sent to Amazon Textract OCR. Low-confidence or high-risk documents are routed to human review, and verified labels are fed back for evaluation and retraining. An idempotent REST API integrates with a downstream case system. Tracing and evaluations in Langfuse are PII-redacted. A public companion demo and repository replicate the production approach and results.',
