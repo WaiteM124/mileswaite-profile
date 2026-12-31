@@ -147,6 +147,27 @@ export const profile: ProfileContent = {
         },
       ],
     },
+    {
+      title: 'setec-evals — Statistical Acceptance Testing',
+      summary:
+        'An MIT-licensed Python package for statistical acceptance testing of LLM and agentic proofs of concept. It reports accuracy against a gold set with 95% Wilson confidence intervals, sample-size planning, pass/fail/inconclusive acceptance gates, per-subset metrics, an exact McNemar test for comparing two runs, and plain-English sign-off reports. Results can optionally be published as native Langfuse scores. The core uses only the Python standard library.',
+      context:
+        'Evaluation context: A result of 7/7 correct gives a 95% interval of 64.6% to 100%, so a perfect small-sample result is not by itself sign-off evidence.',
+      links: [
+        {
+          label: 'Repository',
+          href: 'https://github.com/WaiteM124/setec-evals',
+        },
+        {
+          label: 'Evaluation write-up',
+          href: 'https://evals.mileswaite.net',
+        },
+        {
+          label: 'LinkedIn post',
+          href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544356039702253568/',
+        },
+      ],
+    },
   ],
   writingsHeading: 'Writings',
   writings: [
