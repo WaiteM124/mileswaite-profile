@@ -91,9 +91,9 @@ export const profile: ProfileContent = {
       ],
     },
     {
-      title: 'Microsoft Azure BYOC Deployment — Governed Enterprise Agentic AI',
+      title: 'Microsoft Azure Cloud-Agnostic Deployment — Governed Enterprise Agentic AI',
       summary:
-        'Bring-your-own-cloud Azure deployment of the governed enterprise agentic AI platform. Modular Terraform in infra/azure/ provisions Microsoft Entra ID fail-closed JWT and RBAC, Azure Key Vault RBAC, and GitHub Actions OIDC. ADR-0064 records the architecture decision. A live Azure Container Apps stack in UK South runs the Console UI, middleware, ONNX and LightGBM scoring on scale-to-zero CPU (£0 GPU inference, about 106 ms per line), Qdrant, ClamAV, and Azure Database for PostgreSQL (pgvector and pgcrypto, 35 tables). The database supports the governed decision engine and the tamper-evident audit trail.',
+        'Cloud-agnostic Azure deployment of the governed enterprise agentic AI platform. Modular Terraform in infra/azure/ provisions Microsoft Entra ID fail-closed JWT and RBAC, Azure Key Vault RBAC, and GitHub Actions OIDC. ADR-0064 records the architecture decision. A live Azure Container Apps stack in UK South runs the Console UI, middleware, ONNX and LightGBM scoring on scale-to-zero CPU (£0 GPU inference, about 106 ms per line), Qdrant, ClamAV, and Azure Database for PostgreSQL (pgvector and pgcrypto, 35 tables). The database supports the governed decision engine and the tamper-evident audit trail.',
       context:
         'Architecture context: The live UK South deployment covers the console and the core middleware, scoring, and PostgreSQL stack. Two internal TCP wiring updates remain queued: ragbot to Qdrant, and ingestion to ClamAV. Full end-to-end ingestion and ragbot verification is not claimed yet.',
     },
@@ -144,6 +144,27 @@ export const profile: ProfileContent = {
         {
           label: 'Repository',
           href: 'https://github.com/WaiteM124/doc-classification-poc',
+        },
+      ],
+    },
+    {
+      title: 'setec-evals — Statistical Acceptance Testing',
+      summary:
+        'An MIT-licensed Python package for statistical acceptance testing of LLM and agentic proofs of concept. It reports accuracy against a gold set with 95% Wilson confidence intervals, sample-size planning, pass/fail/inconclusive acceptance gates, per-subset metrics, an exact McNemar test for comparing two runs, and plain-English sign-off reports. Results can optionally be published as native Langfuse scores. The core uses only the Python standard library.',
+      context:
+        'Evaluation context: A result of 7/7 correct gives a 95% interval of 64.6% to 100%, so a perfect small-sample result is not by itself sign-off evidence.',
+      links: [
+        {
+          label: 'Repository',
+          href: 'https://github.com/WaiteM124/setec-evals',
+        },
+        {
+          label: 'Evaluation write-up',
+          href: 'https://evals.mileswaite.net',
+        },
+        {
+          label: 'LinkedIn post',
+          href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544356039702253568/',
         },
       ],
     },
