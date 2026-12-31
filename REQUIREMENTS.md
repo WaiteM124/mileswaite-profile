@@ -57,15 +57,15 @@ Acceptance: on the homepage those two anchors scroll to `#work` and `#contact`. 
 
 ### R7. Compact hero copy
 
-Visible without excessive scrolling on a typical laptop: name Miles Waite, title Principal AI Engineer & Systems Architect, the introduction below, and “View selected work”.
+Visible without excessive scrolling on a typical laptop: name Miles Waite, title Principal AI Engineer & Systems Architect, the line “Director, Setec AI Ltd” directly under that title (the company name links to `https://setecai.co.uk`), the introduction below, and “View selected work”.
 
 Introduction:
 
 > Building governed, evaluation-driven AI systems that reason over live enterprise data and take real actions under auditable human control.
 
-The name, role, introduction, and “View selected work” are centred together under the animation. The header, selected work, and contact stay left-aligned. The introduction uses a 36rem measure and the full column when the column is narrower. `text-wrap: balance` evens the lines. There are no forced line breaks.
+The name, role, affiliation line, introduction, and “View selected work” are centred together under the animation. The affiliation line stays secondary to the title: muted body type, with the existing in-content link underline on “Setec AI Ltd”. The header, selected work, and contact stay left-aligned. The introduction uses a 36rem measure and the full column when the column is narrower. `text-wrap: balance` evens the lines. There are no forced line breaks.
 
-Acceptance: at 1440×900 and 1024×768 the name, title, and introduction sit in the first viewport. The canvas is square and capped near 280px so the scene is scaled, not stretched. At 375, 768, 1024, and 1440 the introduction wraps without overflow or a hard line break.
+Acceptance: at 1440×900 and 1024×768 the name, title, affiliation line, and introduction sit in the first viewport. The canvas is square and capped near 280px so the scene is scaled, not stretched. At 375, 768, 1024, and 1440 the introduction wraps without overflow or a hard line break. The affiliation line includes only the company name and website.
 
 ### R8. Hero runtime
 
@@ -281,7 +281,7 @@ Acceptance:
 - Homepage host: `app/page.tsx` dynamically imports `RotatingCylinderLinesR3F` (client only, after two animation frames). Sizing classes on that page run from 20rem to 36rem. This page uses a smaller square on purpose (R7) without changing camera or geometry.
 - React Three Fiber’s canvas defaults `dpr` to `[1, 2]` and does not pause when off-screen. The cap is preserved. Pause, reduced motion, and fallback are new and required by R8.
 - The homepage still has no `og:image` and no canonical link. The case-study page sets canonical and `og:url` to `https://ai.mileswaite.net/work/decision-intelligence/` and does not set `og:image`.
-- Hero copy is centred with `text-align: center` on `.hero` only. The introduction measure is `min(36rem, 100%)`. Hero bottom padding is `1.75rem`. Engineering context is the next section, using the same left-aligned section rule as Selected Work.
+- Hero copy is centred with `text-align: center` on `.hero` only. The introduction measure is `min(36rem, 100%)`. Hero bottom padding is `1.75rem`. Directly under the title, “Director, Setec AI Ltd” links the company name to `https://setecai.co.uk`. Engineering context is the next section, using the same left-aligned section rule as Selected Work.
 - The case study is not generated from Markdown at build time. `CASE_STUDY.md` is the narrative source, and `work/decision-intelligence/index.html` is the page. The architecture diagram and the A2A specification are byte copies of `design-input/architecture-authority.png` and `design-input/A2A_CONTRACTS.md`, published at `/images/architecture-authority.png` and `/downloads/A2A_CONTRACTS.md`. Vite’s multi-page input emits the case-study file; `appType: 'mpa'` keeps a missing path from falling back to the homepage.
 - Contact address is `waite.miles@proton.me`. The contact GitHub profile remains `https://github.com/Milesy1`. Project repositories use `https://github.com/WaiteM124/ap-automation`, `governed-agent-toolkit`, and `miles-rag`.
 - Each page’s inline boot script sets `data-header-ink` to `red` or `green` with `Math.random() < 0.5`. That choice is not stored. The header underline colour is a literal on `html[data-header-ink]` and `html[data-theme='dark']`, marked important so the general `.link` accent cannot override it. Light theme uses `#c41212` or `#0c6b2c`. Dark theme uses `#f3f2ee`. The L/D control is `position: fixed` at the top-right and is not in the header row.

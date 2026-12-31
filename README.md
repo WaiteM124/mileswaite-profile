@@ -37,7 +37,7 @@ The preview serves the `dist` folder at http://127.0.0.1:4173.
 
 ## Edit the page
 
-Change homepage copy, the engineering-context paragraphs, work items, and links in `src/content.ts`.
+Change homepage copy, the engineering-context paragraphs, work items, and links in `src/content.ts`. Directly under the hero title, the line “Director, Setec AI Ltd” links the company name to `https://setecai.co.uk`. The same line is repeated in the `noscript` block in `index.html`.
 
 Engineering context sits between the hero and Selected Work. It is three short paragraphs: the enterprise risk and real-time background, floating maxima under opacity as a conceptual stress-testing approach, and the robust/antifragile distinction. Keep that section as text. Do not turn it into floating type, an opacity effect, or an animation.
 
@@ -65,4 +65,4 @@ Do not add a font, icon package, or photograph. Colour and type live in `src/sty
 - The loop pauses when the square is off-screen or the tab is hidden, then starts again as a single loop.
 - `prefers-reduced-motion: reduce` draws one frame and does not spin.
 - If WebGL fails, the same arcs are drawn once as SVG. The square is not left empty.
-- The animation is `aria-hidden`. The name, title, and introduction are HTML.
+- The animation is `aria-hidden`. The name, title, affiliation line, and introduction are HTML.

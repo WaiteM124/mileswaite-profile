@@ -43,6 +43,7 @@ function renderPage(): HTMLElement {
       element('div', 'hero-visual', [], undefined, { 'data-hero': '', 'aria-hidden': 'true' }),
       element('h1', undefined, [], profile.name, { id: 'hero-name' }),
       element('p', 'role', [], profile.role),
+      renderAffiliation(),
       element('p', 'intro', [], profile.introduction),
       textLink('#work', 'View selected work', 'cta'),
     ],
@@ -122,6 +123,12 @@ function renderWriting(item: WritingItem): HTMLElement {
   children.push(element('p', 'context', [], item.date));
   children.push(textLink(item.href, 'Read the article'));
   return element('article', 'work-item', children);
+}
+
+function renderAffiliation(): HTMLElement {
+  const line = element('p', 'affiliation', []);
+  line.append(profile.affiliation.prefix, textLink(profile.affiliation.href, profile.affiliation.name));
+  return line;
 }
 
 function renderContact(item: ContactLink): HTMLElement {
