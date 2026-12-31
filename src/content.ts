@@ -91,9 +91,9 @@ export const profile: ProfileContent = {
       ],
     },
     {
-      title: 'Microsoft Azure BYOC Deployment — Governed Enterprise Agentic AI',
+      title: 'Microsoft Azure Cloud-Agnostic Deployment — Governed Enterprise Agentic AI',
       summary:
-        'Bring-your-own-cloud Azure deployment of the governed enterprise agentic AI platform. Modular Terraform in infra/azure/ provisions Microsoft Entra ID fail-closed JWT and RBAC, Azure Key Vault RBAC, and GitHub Actions OIDC. ADR-0064 records the architecture decision. A live Azure Container Apps stack in UK South runs the Console UI, middleware, ONNX and LightGBM scoring on scale-to-zero CPU (£0 GPU inference, about 106 ms per line), Qdrant, ClamAV, and Azure Database for PostgreSQL (pgvector and pgcrypto, 35 tables). The database supports the governed decision engine and the tamper-evident audit trail.',
+        'Cloud-agnostic Azure deployment of the governed enterprise agentic AI platform. Modular Terraform in infra/azure/ provisions Microsoft Entra ID fail-closed JWT and RBAC, Azure Key Vault RBAC, and GitHub Actions OIDC. ADR-0064 records the architecture decision. A live Azure Container Apps stack in UK South runs the Console UI, middleware, ONNX and LightGBM scoring on scale-to-zero CPU (£0 GPU inference, about 106 ms per line), Qdrant, ClamAV, and Azure Database for PostgreSQL (pgvector and pgcrypto, 35 tables). The database supports the governed decision engine and the tamper-evident audit trail.',
       context:
         'Architecture context: The live UK South deployment covers the console and the core middleware, scoring, and PostgreSQL stack. Two internal TCP wiring updates remain queued: ragbot to Qdrant, and ingestion to ClamAV. Full end-to-end ingestion and ragbot verification is not claimed yet.',
     },
