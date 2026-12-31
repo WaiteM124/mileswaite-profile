@@ -25,9 +25,16 @@ export interface WritingItem {
   href: string;
 }
 
+export interface Affiliation {
+  prefix: string;
+  name: string;
+  href: string;
+}
+
 export interface ProfileContent {
   name: string;
   role: string;
+  affiliation: Affiliation;
   introduction: string;
   engineeringHeading: string;
   engineering: string[];
@@ -42,6 +49,11 @@ export interface ProfileContent {
 export const profile: ProfileContent = {
   name: 'Miles Waite',
   role: 'Principal AI Engineer & Systems Architect',
+  affiliation: {
+    prefix: 'Director, ',
+    name: 'Setec AI Ltd',
+    href: 'https://setecai.co.uk',
+  },
   introduction:
     'Building governed, evaluation-driven AI systems that reason over live enterprise data and take real actions under auditable human control.',
   engineeringHeading: 'Engineering context',
